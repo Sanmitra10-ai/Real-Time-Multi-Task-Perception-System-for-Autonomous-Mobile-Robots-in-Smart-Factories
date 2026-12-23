@@ -1,0 +1,9 @@
+ws/build/
+ws/install/
+ws/log/
+*.pt
+*.onnx
+*.engine
+.gz/
+ws/data/
+ws/runs/

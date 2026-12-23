@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>amr_perception</name>
+  <version>0.1.0</version>
+  <description>Camera-based perception and safety for a factory AMR in Gazebo</description>
+  <maintainer email="you@example.com">Sanmitra Dhamane</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>rqt_image_view</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>vision_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,25 @@
+"""Start the simulation together with the perception nodes."""
+import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    pkg = get_package_share_directory('amr_perception')
+    return LaunchDescription([
+        DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('view', default_value='true'),
+        DeclareLaunchArgument('weights', default_value='/ws/weights/yolo11n.pt'),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(pkg, 'launch', 'sim.launch.py')),
+            launch_arguments={'gui': LaunchConfiguration('gui'),
+                              'view': LaunchConfiguration('view'),
+                              'image': '/perception/image'}.items()),
+        Node(package='amr_perception', executable='detector_node.py', output='screen',
+             parameters=[{'use_sim_time': True, 'weights': LaunchConfiguration('weights')}]),
+    ])

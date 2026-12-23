@@ -1,0 +1,16 @@
+services:
+  amr:
+    build: .
+    image: amr-perception
+    gpus: all
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - __NV_PRIME_RENDER_OFFLOAD=1
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+    volumes:
+      - ./ws:/ws
+      - ./.gz:/root/.gz
+      - /tmp/.X11-unix:/tmp/.X11-unix
