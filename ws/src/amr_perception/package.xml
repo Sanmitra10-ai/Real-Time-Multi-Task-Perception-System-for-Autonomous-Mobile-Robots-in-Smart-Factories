@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Camera-based perception and safety for a factory AMR in Gazebo</description>
   <maintainer email="you@example.com">Sanmitra Dhamane</maintainer>
-  <license>MIT</license>
+  <license>AGPL-3.0-only</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
