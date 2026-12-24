@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # numpy<2 keeps cv_bridge working
 RUN python3 -m venv --system-site-packages /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir "numpy<2" ultralytics
+RUN /opt/venv/bin/pip install --no-cache-dir "lap>=0.5.12"
 ENV PYTHONPATH=/opt/venv/lib/python3.12/site-packages
 
 WORKDIR /ws

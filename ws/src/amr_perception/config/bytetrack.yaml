@@ -1,0 +1,8 @@
+# ByteTrack settings for a 15 FPS camera
+tracker_type: bytetrack
+track_high_thresh: 0.4   # confident boxes are matched first
+track_low_thresh: 0.1    # then weak ones, for example a half-hidden worker
+new_track_thresh: 0.5    # a new ID needs a confident box
+track_buffer: 45         # remember a hidden person for about 3 seconds
+match_thresh: 0.8
+fuse_score: false        # match on position only, steadier for people far away
